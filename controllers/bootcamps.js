@@ -1,3 +1,4 @@
+const ErrorResponse = require("..//utils/errorResponse");
 const Bootcamp = require("../models/Bootcamp");
 
 
@@ -23,13 +24,26 @@ exports.getBootcamp = async (req, res, next) => {
         const bootcamp = await Bootcamp.findById(req.params.id);
 
         if(!bootcamp) {
-            return res.status(400).json({success: false});
+            //pre tutorials in section 5
+            //return res.status(400).json({success: false});
+
+            //tutorial no.26 (per below comment)
+            return next(new ErrorResponse(`Bootcamp not found with id of ${req.params.id}`, 404));
         }
 
         res.status(200).json({success: true, data: bootcamp});
     } catch(err) {
+        //pre tutorials in section 5
         //res.status(400).json({success: false});
-        next(err);
+
+        //tutorial no.25 - setting up initial Error Handler Middleware
+        //next(err);
+
+       /*
+        tutorial no.26 - setting up with a custom ErrorResponse Class (which extends the default Error class (a widely available TS type ES5 class))
+        new extended Error class we want to use when we want to explicitly set a specific error response code + custom error message
+       */
+        next(new ErrorResponse(`Bootcamp not found with id of ${req.params.id}`, 404));
 
     }
 }
